@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhani — Developer & Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0A0A0F;
+    --surface: #14141F;
+    --surface-alt: #1B1B29;
+    --line: #2A2A3A;
+    --violet: #8B5CF6;
+    --cyan: #22D3C7;
+    --amber: #FFB454;
+    --text: #F2F2F6;
+    --muted: #9494A8;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--violet); color:#fff;}
+
+  .glow{
+    position:fixed;
+    top:-20%; left:50%;
+    transform:translateX(-50%);
+    width:900px; height:900px;
+    background:radial-gradient(circle, rgba(139,92,246,0.20) 0%, rgba(34,211,199,0.08) 40%, transparent 70%);
+    pointer-events:none;
+    z-index:0;
+    filter:blur(40px);
+  }
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,10,15,0.85);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-wrap{
+    max-width:1000px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px;
+  }
+  .logo{
+    font-family:'JetBrains Mono', monospace;
+    font-size:14px; font-weight:500;
+    color:var(--cyan);
+    letter-spacing:0.5px;
+  }
+  .logo span{color:var(--muted);}
+  .nav-links{display:flex; gap:22px; font-size:13px; font-family:'JetBrains Mono',monospace;}
+  .nav-links a{color:var(--muted); text-decoration:none; transition:color .2s;}
+  .nav-links a:hover{color:var(--text);}
+
+  /* Tab strip - the signature element */
+  .tabstrip{
+    max-width:1000px; margin:0 auto;
+    display:flex; overflow-x:auto;
+    border-top:1px solid var(--line);
+    scrollbar-width:none;
+  }
+  .tabstrip::-webkit-scrollbar{display:none;}
+  .tab{
+    flex:none;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--muted);
+    padding:9px 18px;
+    border-right:1px solid var(--line);
+    cursor:pointer;
+    white-space:nowrap;
+    transition:all .2s;
+    position:relative;
+    background:transparent;
+  }
+  .tab:hover{color:var(--text); background:var(--surface);}
+  .tab.active{color:var(--text); background:var(--surface-alt);}
+  .tab.active::after{
+    content:'';
+    position:absolute; bottom:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg, var(--violet), var(--cyan));
+  }
+  .tab .dot{display:inline-block; width:6px; height:6px; border-radius:50%; margin-right:7px; vertical-align:middle;}
+
+  main{position:relative; z-index:1;}
+
+  .hero{
+    max-width:1000px; margin:0 auto;
+    padding:90px 24px 60px;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; color:var(--cyan);
+    display:flex; align-items:center; gap:8px;
+    margin-bottom:22px;
+    animation:fadeUp .7s ease both;
+  }
+  .eyebrow::before{
+    content:'';
+    width:7px; height:7px; border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 10px var(--cyan);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+
+  h1{
+    font-family:'Sora', sans-serif;
+    font-weight:800;
+    font-size:clamp(2.6rem, 8vw, 4.6rem);
+    line-height:1.03;
+    letter-spacing:-0.02em;
+    animation:fadeUp .8s ease .1s both;
+  }
+  h1 .accent{
+    background:linear-gradient(90deg, var(--violet), var(--cyan));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .lede{
+    margin-top:22px;
+    max-width:560px;
+    font-size:1.05rem;
+    line-height:1.65;
+    color:var(--muted);
+    animation:fadeUp .8s ease .2s both;
+  }
+  .hero-actions{
+    display:flex; gap:12px; margin-top:34px; flex-wrap:wrap;
+    animation:fadeUp .8s ease .3s both;
+  }
+  .btn{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    padding:12px 20px;
+    border-radius:8px;
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .btn-primary{
+    background:linear-gradient(90deg, var(--violet), #a78bfa);
+    color:#0A0A0F; font-weight:600;
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 24px rgba(139,92,246,0.35);}
+  .btn-ghost{
+    border:1px solid var(--line);
+    color:var(--text);
+  }
+  .btn-ghost:hover{border-color:var(--cyan); color:var(--cyan); transform:translateY(-2px);}
+
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(16px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  section{max-width:1000px; margin:0 auto; padding:50px 24px;}
+  .section-head{
+    display:flex; align-items:baseline; gap:12px;
+    margin-bottom:30px;
+  }
+  .section-num{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--violet); font-size:13px;
+  }
+  .section-title{
+    font-family:'Sora', sans-serif;
+    font-weight:700; font-size:1.5rem;
+  }
+  .section-line{flex:1; height:1px; background:var(--line);}
+
+  /* About */
+  .about-grid{
+    display:grid; grid-template-columns:1.3fr 1fr; gap:40px;
+  }
+  .about-text p{color:var(--muted); line-height:1.75; font-size:0.98rem;}
+  .about-text p + p{margin-top:14px;}
+  .stat-block{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:20px;
+  }
+  .stat-block + .stat-block{margin-top:12px;}
+  .stat-num{font-family:'Sora',sans-serif; font-weight:800; font-size:1.8rem; color:var(--cyan);}
+  .stat-label{font-size:12px; color:var(--muted); margin-top:4px; font-family:'JetBrains Mono',monospace;}
+
+  /* Skills */
+  .skill-cloud{display:flex; flex-wrap:wrap; gap:10px;}
+  .skill-pill{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    padding:9px 15px;
+    border-radius:20px;
+    border:1px solid var(--line);
+    background:var(--surface);
+    color:var(--text);
+    transition:all .25s;
+  }
+  .skill-pill:hover{
+    border-color:var(--amber);
+    color:var(--amber);
+    transform:translateY(-2px);
+  }
+
+  /* Projects */
+  .project-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:18px;
+  }
+  .project-card{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:24px;
+    position:relative;
+    overflow:hidden;
+    transition:transform .3s, border-color .3s, box-shadow .3s;
+    scroll-margin-top:100px;
+  }
+  .project-card::before{
+    content:'';
+    position:absolute; top:0; left:0; right:0; height:3px;
+    background:var(--card-accent, var(--violet));
+    opacity:0; transition:opacity .3s;
+  }
+  .project-card:hover{
+    transform:translateY(-4px);
+    border-color:var(--card-accent, var(--violet));
+    box-shadow:0 12px 30px rgba(0,0,0,0.4);
+  }
+  .project-card:hover::before{opacity:1;}
+  .project-card.highlight{
+    border-color:var(--card-accent, var(--violet));
+    box-shadow:0 0 0 1px var(--card-accent, var(--violet)), 0 12px 30px rgba(0,0,0,0.4);
+  }
+  .project-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px;}
+  .project-name{font-family:'Sora',sans-serif; font-weight:700; font-size:1.15rem;}
+  .project-tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    color:var(--card-accent, var(--violet));
+    background:rgba(139,92,246,0.1);
+    padding:4px 9px;
+    border-radius:6px;
+    white-space:nowrap;
+  }
+  .project-desc{color:var(--muted); font-size:0.9rem; line-height:1.6; margin-bottom:18px;}
+  .project-stack{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px;}
+  .stack-chip{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    color:var(--muted);
+    border:1px solid var(--line);
+    padding:3px 8px;
+    border-radius:5px;
+  }
+  .project-link{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--text);
+    text-decoration:none;
+    display:inline-flex; align-items:center; gap:6px;
+    border-bottom:1px solid var(--card-accent, var(--violet));
+    padding-bottom:2px;
+    transition:gap .2s, color .2s;
+  }
+  .project-link:hover{gap:10px; color:var(--card-accent, var(--violet));}
+  .project-link.disabled{
+    color:var(--muted);
+    border-bottom:1px dashed var(--line);
+    cursor:default;
+    pointer-events:none;
+  }
+
+  @media (max-width:720px){
+    .about-grid{grid-template-columns:1fr;}
+    .project-grid{grid-template-columns:1fr;}
+  }
+
+  footer{
+    max-width:1000px; margin:0 auto;
+    padding:40px 24px 60px;
+    border-top:1px solid var(--line);
+    margin-top:40px;
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:12px;
+  }
+  footer p{font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--muted);}
+  footer a{color:var(--cyan); text-decoration:none;}
+</style>
+</head>
+<body>
+
+<div class="glow"></div>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo">dhani<span>@</span>web</div>
+    <div class="nav-links">
+      <a href="#about">tentang</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">proyek</a>
+    </div>
+  </div>
+  <div class="tabstrip" id="tabstrip">
+    <div class="tab active" data-target="hero"><span class="dot" style="background:#8B5CF6"></span>profil.md</div>
+    <div class="tab" data-target="kontenin"><span class="dot" style="background:#8B5CF6"></span>kontenin.html</div>
+    <div class="tab" data-target="cinevault"><span class="dot" style="background:#22D3C7"></span>cinevault.js</div>
+    <div class="tab" data-target="clipmind"><span class="dot" style="background:#FFB454"></span>clipmind.tsx</div>
+    <div class="tab" data-target="cvroast"><span class="dot" style="background:#F472B6"></span>cvroast.py</div>
+    <div class="tab" data-target="fintrack"><span class="dot" style="background:#4ADE80"></span>fintrack.ts</div>
+  </div>
+</header>
+
+<main>
+
+  <div class="hero" id="hero">
+    <div class="eyebrow">DIBANGUN 100% DARI HP — TANPA KOMPUTER</div>
+    <h1>Dhani builds<br>things that <span class="accent">ship</span>.</h1>
+    <p class="lede">
+      Developer & entrepreneur asal Indonesia. Merancang dan mengembangkan produk web fungsional
+      — dari alat AI untuk UMKM sampai panduan game — semuanya dikerjakan lewat layar ponsel.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">Lihat Proyek →</a>
+      <a href="#skills" class="btn btn-ghost">Skills</a>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <span class="section-title">Tentang</span>
+      <span class="section-line"></span>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          Dhani adalah developer dan builder yang fokus membangun produk-produk web praktis untuk
+          masalah nyata di pasar Indonesia — mulai dari otomasi konten untuk UMKM, panduan strategi
+          game kompetitif, sampai tools produktivitas sehari-hari.
+        </p>
+        <p>
+          Setiap proyek di halaman ini dirancang, dikoding, dan di-deploy langsung dari ponsel —
+          tanpa laptop, tanpa komputer. Mengandalkan API modern, tools berbasis chat, dan proses
+          coba-coba yang konsisten untuk terus belajar teknologi baru sambil membangun.
+        </p>
+      </div>
+      <div>
+        <div class="stat-block">
+          <div class="stat-num">5</div>
+          <div class="stat-label">PROYEK DIBANGUN</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">DIKODING DARI PONSEL</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <span class="section-title">Skills</span>
+      <span class="section-line"></span>
+    </div>
+    <div class="skill-cloud">
+      <span class="skill-pill">HTML / CSS / JavaScript</span>
+      <span class="skill-pill">React</span>
+      <span class="skill-pill">API Integration</span>
+      <span class="skill-pill">Anthropic API</span>
+      <span class="skill-pill">Prompt Engineering</span>
+      <span class="skill-pill">GitHub Pages</span>
+      <span class="skill-pill">UI/UX untuk Pasar Indonesia</span>
+      <span class="skill-pill">Product Thinking</span>
+      <span class="skill-pill">Mobile-first Workflow</span>
+      <span class="skill-pill">Data Entry & Administrasi</span>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <span class="section-title">Proyek</span>
+      <span class="section-line"></span>
+    </div>
+
+    <div class="project-grid">
+
+      <div class="project-card" id="kontenin" style="--card-accent:#8B5CF6">
+        <div class="project-top">
+          <div class="project-name">Kontenin</div>
+          <div class="project-tag">AI TOOL</div>
+        </div>
+        <p class="project-desc">
+          Generator konten bertenaga AI untuk UMKM Indonesia. Bantu pelaku usaha kecil bikin
+          copy promosi, caption, dan materi marketing secara instan.
+        </p>
+        <div class="project-stack">
+          <span class="stack-chip">Anthropic API</span>
+          <span class="stack-chip">Single-file HTML</span>
+        </div>
+        <a href="https://dhaniweb.github.io/Kontenin/" target="_blank" class="project-link">Buka proyek →</a>
+      </div>
+
+      <div class="project-card" id="cinevault" style="--card-accent:#22D3C7">
+        <div class="project-top">
+          <div class="project-name">Cinevault</div>
+          <div class="project-tag">WEB APP</div>
+        </div>
+        <p class="project-desc">
+          Aplikasi web untuk menjelajah dan mengelola koleksi film — antarmuka yang rapi
+          buat nemuin tontonan berikutnya.
+        </p>
+        <div class="project-stack">
+          <span class="stack-chip">JavaScript</span>
+          <span class="stack-chip">GitHub Pages</span>
+        </div>
+        <a href="https://dhaniweb.github.io/Cinevault/" target="_blank" class="project-link">Buka proyek →</a>
+      </div>
+
+      <div class="project-card" id="clipmind" style="--card-accent:#FFB454">
+        <div class="project-top">
+          <div class="project-name">Clipmind</div>
+          <div class="project-tag">PRODUKTIVITAS</div>
+        </div>
+        <p class="project-desc">
+          Tools bantu proses video clipping — mendukung workflow konten kreator dalam
+          memotong dan mengelola klip secara efisien.
+        </p>
+        <div class="project-stack">
+          <span class="stack-chip">JavaScript</span>
+          <span class="stack-chip">Web App</span>
+        </div>
+        <a href="https://dhaniweb.github.io/Clipmind/" target="_blank" class="project-link">Buka proyek →</a>
+      </div>
+
+      <div class="project-card" id="cvroast" style="--card-accent:#F472B6">
+        <div class="project-top">
+          <div class="project-name">CV Roast</div>
+          <div class="project-tag">AI TOOL</div>
+        </div>
+        <p class="project-desc">
+          Alat AI yang mengevaluasi dan memberi kritik jujur terhadap CV — bantu pencari
+          kerja memperbaiki dokumen lamaran sebelum dikirim.
+        </p>
+        <div class="project-stack">
+          <span class="stack-chip">Anthropic API</span>
+          <span class="stack-chip">Web App</span>
+        </div>
+        <a href="https://dhaniweb.github.io/Cvroast/" target="_blank" class="project-link">Buka proyek →</a>
+      </div>
+
+      <div class="project-card" id="fintrack" style="--card-accent:#4ADE80">
+        <div class="project-top">
+          <div class="project-name">Fintrack</div>
+          <div class="project-tag">FINANCE</div>
+        </div>
+        <p class="project-desc">
+          Aplikasi pencatat keuangan pribadi — bantu pantau pemasukan, pengeluaran, dan
+          kebiasaan finansial sehari-hari.
+        </p>
+        <div class="project-stack">
+          <span class="stack-chip">JavaScript</span>
+          <span class="stack-chip">GitHub Pages</span>
+        </div>
+        <a href="https://dhaniweb.github.io/Fintrack/" target="_blank" class="project-link">Buka proyek →</a>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Dibuat & dikelola dari ponsel — Dhani, 2026.</p>
+  <p><a href="https://github.com/dhaniweb" target="_blank">github.com/dhaniweb</a></p>
+</footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const targetId = tab.getAttribute('data-target');
+      const el = document.getElementById(targetId);
+      if(el){
+        el.scrollIntoView({behavior:'smooth', block:'center'});
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        if(el.classList.contains('project-card')){
+          el.classList.add('highlight');
+          setTimeout(()=> el.classList.remove('highlight'), 1600);
+        }
+      }
+    });
+  });
+
+  // Highlight nearest tab on scroll
+  const sectionsWithTabs = ['hero','kontenin','cinevault','clipmind','cvroast','fintrack'];
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const id = entry.target.id;
+        tabs.forEach(t=>{
+          t.classList.toggle('active', t.getAttribute('data-target') === id);
+        });
+      }
+    });
+  }, {threshold:0.5, rootMargin:'-100px 0px -50% 0px'});
+
+  sectionsWithTabs.forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
